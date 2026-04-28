@@ -15,7 +15,7 @@
  *   /gateway pair <code>    - Approve pairing code
  */
 
-import { homedir, platform } from "node:os";
+import { platform } from "node:os";
 import { join } from "node:path";
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
@@ -23,6 +23,7 @@ import { WebSocketServer, WebSocket } from "ws";
 import { randomBytes, createHmac } from "node:crypto";
 
 import type { ExtensionAPI, ExtensionContext } from "@mariozechner/pi-coding-agent";
+import { getAgentDir } from "@mariozechner/pi-coding-agent";
 import { Type } from "@sinclair/typebox";
 
 import { initSessionStore, getOrCreateSession, listSessions, touchSession, type SessionConfig } from "./sessions/store.js";
@@ -35,8 +36,7 @@ import { SlackAdapter } from "./adapters/slack.js";
 import { WhatsAppAdapter } from "./adapters/whatsapp.js";
 import { BaseAdapter, type AdapterCallbacks, type PlatformMessage } from "./adapters/base.js";
 
-const KOBOLD_DIR = join(homedir(), ".0xkobold");
-const CONFIG_DIR = join(KOBOLD_DIR, "gateway");
+const CONFIG_DIR = join(getAgentDir(), "gateway");
 const CONFIG_FILE = join(CONFIG_DIR, "config.json");
 
 // Types
